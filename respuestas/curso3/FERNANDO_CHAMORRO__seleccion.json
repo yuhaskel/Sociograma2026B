@@ -1,0 +1,17 @@
+{
+    "RUT": "239790070",
+    "Nombre": "FERNANDO CHAMORRO",
+    "Curso": "8C",
+    "Seleccion_Jerarquica": {
+        "PEDRO ESCOBAR": 1,
+        "IGNACIO FERRADA": 2,
+        "FERRAN XARLES": 3,
+        "JUAN JULIO": 4,
+        "MARTIN HERRERA": 5,
+        "MARTÍN REINOSO (8°A)": 6,
+        "NICOLAS MENDEZ (8°B)": 7,
+        "IGNACIO CERECEDA (8°B)": 8,
+        "RAFAEL GODOY (8°B)": 9,
+        "FRANCO ALVAREZ (8°A)": 10
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "RUT": "23924551K",
+    "Nombre": "TOMÁS VALDEBENITO",
+    "Curso": "8A",
+    "Seleccion_Jerarquica": {
+        "IGNACIO GONZALEZ": 1,
+        "GABRIEL PARERA": 2,
+        "SANTIAGO MOLINA": 3,
+        "NICOLAS SILVA": 4,
+        "FRANCO ALVAREZ": 5
+    }
+}
