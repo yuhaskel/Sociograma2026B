@@ -414,19 +414,16 @@ else:
                 )
                 
                 for est, info in estudiantes_ordenados:
-                    # Formatear la lista de conexiones dentro del mismo recuadro
-                    conexiones_html = "<br>".join([
-                        f"🔄 <b>{comp}</b> <i>({c_comp})</i>" 
-                        for comp, c_comp in info["conexiones"]
-                    ])
+                    # Crear el contenido usando Markdown nativo
+                    lineas = [f"👤 **{est}** *({info['curso']})*"]
+                    for comp, c_comp in info["conexiones"]:
+                        lineas.append(f"🔄 **{comp}** *({c_comp})*")
                     
-                    st.warning(
-                        f"👤 **{est}** *({info['curso']})*\n\n"
-                        f"{conexiones_html}"
-                    )
+                    # Unir las líneas con saltos de línea Markdown
+                    contenido_md = "\n\n".join(lineas)
+                    st.warning(contenido_md)
             else:
                 st.info("No se encontraron relaciones mutuas entre cursos diferentes.")
-
     # -------------------------------------------------------------
     # PESTAÑA 3: FICHA Y NOTAS DOCENTES
     # -------------------------------------------------------------
