@@ -126,7 +126,7 @@ def crear_grilla_checkbox(nombres, key_prefix, lista_preseleccion=None):
     return seleccionados
 
 # =========================
-# INYECCIÓN DE JAVASCRIPT
+# INYECCIÓN DE JAVASCRIPT CON FIJACIÓN DE NODOS AL ARRASTRAR
 # =========================
 def inyectar_botones_imagen_hd_estable(html_str):
     script_botones = """
@@ -157,6 +157,20 @@ def inyectar_botones_imagen_hd_estable(html_str):
             document.body.removeChild(link);
         } catch (error) { alert("Error generando imagen: " + error.message); }
     }
+
+    // EVENTO JAVASCRIPT PARA FIJAR NODO AL SOLTARLO
+    setTimeout(function() {
+        if (typeof network !== 'undefined') {
+            network.on("dragEnd", function (params) {
+                if (params.nodes.length > 0) {
+                    var nodeId = params.nodes[0];
+                    // Se fija la posición x e y del nodo para que no regrese a su sitio original
+                    network.body.nodes[nodeId].options.fixed.x = true;
+                    network.body.nodes[nodeId].options.fixed.y = true;
+                }
+            });
+        }
+    }, 1000);
     </script>
     
     <style>
@@ -236,16 +250,15 @@ with st.sidebar:
     st.markdown("---")
     st.subheader("⚙️ Configuración Visual")
     
-    # NUEVA OPCIÓN: Interacción Manual / Arrastre Jerárquico por Preferencias
     modo_fisica = st.selectbox(
         "Estilo del Grafo:", 
-        ["Espaciado (Recomendado)", "Arrastre Elástico por Preferencias", "Equilibrado", "Compacto"], 
+        ["Arrastre Libre y Fijo (Permanente)", "Espaciado (Recomendado)", "Equilibrado", "Compacto"], 
         index=0
     )
     
     configuraciones_fisica = {
+        "Arrastre Libre y Fijo (Permanente)": {"modo": "forceAtlas"},
         "Espaciado (Recomendado)": {"modo": "barnes", "grav": -4000, "spring": 350},
-        "Arrastre Elástico por Preferencias": {"modo": "forceAtlas"},
         "Equilibrado": {"modo": "barnes", "grav": -2000, "spring": 200},
         "Compacto": {"modo": "barnes", "grav": -1000, "spring": 100}
     }
@@ -315,9 +328,8 @@ else:
 
             dibujadas = set()
             for u, v, d in G.edges(data=True):
-                # Distancia dinámica basada en el ranking de preferencia (Opción 1 = más cercano)
                 peso_ranking = d.get('weight', 1)
-                distancia_resorte = 100 + (peso_ranking * 60) # Opción 1: 160px | Opción 5: 400px
+                distancia_resorte = 100 + (peso_ranking * 50)
                 
                 if d['mutua']:
                     par = tuple(sorted((u, v)))
@@ -326,7 +338,7 @@ else:
                             u, v, 
                             color="red", 
                             width=5, 
-                            length=distancia_resorte * 0.8, # Mantiene más cerca las conexiones mutuas
+                            length=distancia_resorte * 0.8,
                             arrows={'to': {'enabled': False}}
                         )
                         dibujadas.add(par)
@@ -341,22 +353,24 @@ else:
                         arrows={'to': {'enabled': True, 'type': 'vee', 'scaleFactor': 1.5}}
                     )
 
-            # Selección del Solver Físico según la opción
             if params["modo"] == "forceAtlas":
-                # Configuración optimizada para arrastrar y deformar la red elásticamente
+                # Configuración de física que se estabiliza y permite congelar posiciones al arrastrar
                 net.set_options("""
                 var options = {
                   "physics": {
                     "forceAtlas2Based": {
-                      "gravitationalConstant": -120,
-                      "centralGravity": 0.015,
+                      "gravitationalConstant": -100,
+                      "centralGravity": 0.01,
                       "springLength": 100,
-                      "springConstant": 0.12,
-                      "damping": 0.4
+                      "springConstant": 0.08
                     },
                     "maxVelocity": 50,
                     "solver": "forceAtlas2Based",
-                    "timestep": 0.35
+                    "timestep": 0.35,
+                    "stabilization": {
+                      "enabled": true,
+                      "iterations": 150
+                    }
                   },
                   "interaction": {
                     "dragNodes": true,
