@@ -338,9 +338,9 @@ else:
         
         col_pop, col_ais, col_cliq = st.columns(3)
         
-        # --- COLUMNA 1: LÍDERES / ESTRELLAS ---
+# --- COLUMNA 1: LÍDERES
         with col_pop:
-            st.markdown("### 👑 Líderes / Estrellas")
+            st.markdown("### 👑 Líderes ")
             umbral_lideres = st.slider(
                 "Mínimo de votos recibidos:", 
                 min_value=4, 
@@ -356,7 +356,8 @@ else:
                 for n in G.nodes() 
                 if in_degrees.get(n, 0) >= umbral_lideres
             ]
-            estrellas_filtradas.sort(key=lambda x: x[1])  # Ordenar de menor a mayor
+            # CAMBIO AQUÍ: reverse=True para ordenar de mayor a menor (los más votados arriba)
+            estrellas_filtradas.sort(key=lambda x: x[1], reverse=True)
             
             if estrellas_filtradas:
                 for est, votos in estrellas_filtradas:
@@ -366,7 +367,7 @@ else:
 
         # --- COLUMNA 2: ESTUDIANTES AISLADOS ---
         with col_ais:
-            st.markdown("### ⚠️ Estudiantes Aislados")
+            st.markdown("### ⚠️ Estudiantes pocas veces seleccionados")
             st.caption("Recibieron **0, 1 o 2 elecciones**. Priorizar asignarlos con alguna de sus opciones elegidas o compañeros empáticos.")
             
             aislados_filtrados = [
@@ -406,7 +407,7 @@ else:
     # PESTAÑA 3: FICHA Y NOTAS DOCENTES
     # -------------------------------------------------------------
     with tab_ficha:
-        st.subheader("📋 Expediente Individual y Contextualización Docente")
+        st.subheader("📋 Elecciones individuales")
         
         lista_alumnos_ordenada = sorted(list(G.nodes()))
         if not lista_alumnos_ordenada:
@@ -418,7 +419,7 @@ else:
                 col_info, col_notas = st.columns([1, 1])
                 
                 with col_info:
-                    st.markdown(f"### Red Social de: **{estudiante_sel}**")
+                    st.markdown(f"### Estudiante: **{estudiante_sel}**")
                     curso_origen = datos.get(estudiante_sel, {}).get("curso", "Desconocido")
                     pop_actual = in_degrees.get(estudiante_sel, 0)
                     
@@ -437,7 +438,7 @@ else:
                     else:
                         st.info("No registró elecciones.")
 
-                    st.markdown("#### ↘️ Sus Electores (quiénes lo eligieron):")
+                    st.markdown("#### ↘️ Sus Electores (quiénes lo(a) eligieron):")
                     quienes_eligieron = [u for u, v in G.in_edges(estudiante_sel)]
                     if quienes_eligieron:
                         for q in quienes_eligieron:
@@ -446,7 +447,7 @@ else:
                         st.warning("Nadie en el grupo seleccionado eligió a este estudiante.")
 
                 with col_notas:
-                    st.markdown("### 📝 Contexto Humano y Notas Docentes")
+                    st.markdown("### 📝 Situaciones importantes")
                     st.caption("Agrega observaciones cualitativas pedagógicas o socioafectivas que deban considerarse al moverlo de curso.")
                     
                     notas_existentes = leer_notas_docentes()
