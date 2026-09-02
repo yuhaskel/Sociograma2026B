@@ -283,7 +283,6 @@ else:
                 pop = in_degrees.get(n, 0)
                 size = 25 + (pop * 5)
                 
-                # Resaltado de nodos aislados (0, 1 o 2 votos)
                 if pop <= 2:
                     color = "#E74C3C"  # Rojo para aislados
                 else:
@@ -327,20 +326,17 @@ else:
             c4.metric("Estudiantes Aislados (≤2 votos)", aislados_conteo)
 
     # -------------------------------------------------------------
-    # PESTAÑA 2: DIAGNÓSTICO DE ROLES SOCIOMÉTRICOS
+    # PESTAÑA 2: DIAGNÓSTICO DE ROLES SOCIOMÉTRICOS (OPTIMIZADA)
     # -------------------------------------------------------------
     with tab_roles:
         st.subheader("📊 Análisis para la Distribución Humana de Alumnos")
-        st.markdown("""
-        Esta sección permite identificar qué estudiantes requieren una asignación estratégica 
-        al momento de formar los nuevos cursos para asegurar la integración y equilibrio social.
-        """)
+        st.caption("Inspecciona cada grupo desplegando las secciones. Mantiene la interfaz limpia y fácil de navegar.")
         
         col_pop, col_ais, col_cliq = st.columns(3)
         
-# --- COLUMNA 1: LÍDERES
+        # --- COLUMNA 1: LÍDERES / ESTRELLAS ---
         with col_pop:
-            st.markdown("### 👑 Líderes ")
+            st.markdown("### 👑 Líderes / Estrellas")
             umbral_lideres = st.slider(
                 "Mínimo de votos recibidos:", 
                 min_value=4, 
@@ -349,64 +345,63 @@ else:
                 key="slider_lideres"
             )
             
-            st.caption(f"Estudiantes con **≥ {umbral_lideres} votos recibidos**. Se recomienda distribuirlos equilibradamente.")
-            
             estrellas_filtradas = [
                 (n, in_degrees.get(n, 0)) 
                 for n in G.nodes() 
                 if in_degrees.get(n, 0) >= umbral_lideres
             ]
-            # CAMBIO AQUÍ: reverse=True para ordenar de mayor a menor (los más votados arriba)
             estrellas_filtradas.sort(key=lambda x: x[1], reverse=True)
             
             if estrellas_filtradas:
                 for est, votos in estrellas_filtradas:
-                    st.success(f"**{est}** — {votos} elecciones recibidas")
+                    with st.expander(f"⭐ **{est}** ({votos} votos)"):
+                        st.write(f"**Estudiante:** {est}")
+                        st.write(f"**Curso de origen:** {datos.get(est, {}).get('curso', 'N/A')}")
+                        st.write(f"**Votos recibidos:** {votos}")
             else:
                 st.info(f"No hay estudiantes con {umbral_lideres} o más votos.")
 
         # --- COLUMNA 2: ESTUDIANTES AISLADOS ---
         with col_ais:
-            st.markdown("### ⚠️ Estudiantes pocas veces seleccionados")
-            st.caption("Recibieron **0, 1 o 2 elecciones**. Priorizar asignarlos con alguna de sus opciones elegidas o compañeros empáticos.")
+            st.markdown("### ⚠️ Estudiantes Aislados")
+            st.caption("Recibieron **0, 1 o 2 elecciones**.")
             
             aislados_filtrados = [
                 (n, in_degrees.get(n, 0)) 
                 for n in G.nodes() 
                 if in_degrees.get(n, 0) <= 2
             ]
-            aislados_filtrados.sort(key=lambda x: x[1])  # Ordenar de menor a mayor
+            aislados_filtrados.sort(key=lambda x: x[1])  # Menor a mayor para los aislados
             
             if aislados_filtrados:
                 for ais, votos in aislados_filtrados:
-                    st.error(f"**{ais}** — {votos} elecciones recibidas")
+                    with st.expander(f"⚠️ **{ais}** ({votos} votos)"):
+                        st.write(f"**Estudiante:** {ais}")
+                        st.write(f"**Curso de origen:** {datos.get(ais, {}).get('curso', 'N/A')}")
+                        st.write(f"**Votos recibidos:** {votos}")
             else:
-                st.success("No hay alumnos con 2 o menos elecciones en el grupo seleccionado.")
+                st.success("No hay alumnos con 2 o menos elecciones.")
 
-# --- COLUMNA 3: ELECCIONES MUTUAS INTER-CURSO ---
+        # --- COLUMNA 3: ELECCIONES MUTUAS INTER-CURSO ---
         with col_cliq:
-            st.markdown("### 🔄 Elecciones Mutuas Inter-Curso")
-            st.caption("Estudiantes que tienen relaciones mutuas con compañeros de **otros cursos**.")
+            st.markdown("### 🔄 Mutuas Inter-Curso")
+            st.caption("Relaciones mutuas entre diferentes cursos.")
             
-            # Agrupar mutuas inter-curso por estudiante
             agrupado_mutuas = {}
             for u, v in mutuas:
                 curso_u = datos.get(u, {}).get("curso", "")
                 curso_v = datos.get(v, {}).get("curso", "")
                 
                 if curso_u and curso_v and curso_u != curso_v:
-                    # Registrar conexión de U hacia V
                     if u not in agrupado_mutuas:
                         agrupado_mutuas[u] = {"curso": curso_u, "conexiones": []}
                     agrupado_mutuas[u]["conexiones"].append((v, curso_v))
                     
-                    # Registrar conexión de V hacia U
                     if v not in agrupado_mutuas:
                         agrupado_mutuas[v] = {"curso": curso_v, "conexiones": []}
                     agrupado_mutuas[v]["conexiones"].append((u, curso_u))
             
             if agrupado_mutuas:
-                # Ordenar por el número de conexiones inter-curso de mayor a menor
                 estudiantes_ordenados = sorted(
                     agrupado_mutuas.items(), 
                     key=lambda x: len(x[1]["conexiones"]), 
@@ -414,21 +409,20 @@ else:
                 )
                 
                 for est, info in estudiantes_ordenados:
-                    # Crear el contenido usando Markdown nativo
-                    lineas = [f"👤 **{est}** *({info['curso']})*"]
-                    for comp, c_comp in info["conexiones"]:
-                        lineas.append(f"🔄 **{comp}** *({c_comp})*")
-                    
-                    # Unir las líneas con saltos de línea Markdown
-                    contenido_md = "\n\n".join(lineas)
-                    st.warning(contenido_md)
+                    cant_conex = len(info['conexiones'])
+                    with st.expander(f"👤 **{est}** ({cant_conex} mutuas inter-curso)"):
+                        st.write(f"**Curso de origen:** {info['curso']}")
+                        st.write("**Conexiones mutuas:**")
+                        for comp, c_comp in info["conexiones"]:
+                            st.write(f"- 🔄 **{comp}** *({c_comp})*")
             else:
-                st.info("No se encontraron relaciones mutuas entre cursos diferentes.")
+                st.info("No se encontraron relaciones mutuas inter-curso.")
+
     # -------------------------------------------------------------
     # PESTAÑA 3: FICHA Y NOTAS DOCENTES
     # -------------------------------------------------------------
     with tab_ficha:
-        st.subheader("📋 Elecciones individuales")
+        st.subheader("📋 Expediente Individual y Contextualización Docente")
         
         lista_alumnos_ordenada = sorted(list(G.nodes()))
         if not lista_alumnos_ordenada:
@@ -440,7 +434,7 @@ else:
                 col_info, col_notas = st.columns([1, 1])
                 
                 with col_info:
-                    st.markdown(f"### Estudiante: **{estudiante_sel}**")
+                    st.markdown(f"### Red Social de: **{estudiante_sel}**")
                     curso_origen = datos.get(estudiante_sel, {}).get("curso", "Desconocido")
                     pop_actual = in_degrees.get(estudiante_sel, 0)
                     
@@ -459,7 +453,7 @@ else:
                     else:
                         st.info("No registró elecciones.")
 
-                    st.markdown("#### ↘️ Sus Electores (quiénes lo(a) eligieron):")
+                    st.markdown("#### ↘️ Sus Electores (quiénes lo eligieron):")
                     quienes_eligieron = [u for u, v in G.in_edges(estudiante_sel)]
                     if quienes_eligieron:
                         for q in quienes_eligieron:
@@ -468,7 +462,7 @@ else:
                         st.warning("Nadie en el grupo seleccionado eligió a este estudiante.")
 
                 with col_notas:
-                    st.markdown("### 📝 Situaciones importantes")
+                    st.markdown("### 📝 Contexto Humano y Notas Docentes")
                     st.caption("Agrega observaciones cualitativas pedagógicas o socioafectivas que deban considerarse al moverlo de curso.")
                     
                     notas_existentes = leer_notas_docentes()
