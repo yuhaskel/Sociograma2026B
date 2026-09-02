@@ -383,23 +383,47 @@ else:
             else:
                 st.success("No hay alumnos con 2 o menos elecciones en el grupo seleccionado.")
 
-        # --- COLUMNA 3: ELECCIONES MUTUAS INTER-CURSO ---
+# --- COLUMNA 3: ELECCIONES MUTUAS INTER-CURSO ---
         with col_cliq:
             st.markdown("### 🔄 Elecciones Mutuas Inter-Curso")
             st.caption("Estudiantes que tienen relaciones mutuas con compañeros de **otros cursos**.")
             
-            mutuas_inter_curso = set()
+            # Agrupar mutuas inter-curso por estudiante
+            agrupado_mutuas = {}
             for u, v in mutuas:
                 curso_u = datos.get(u, {}).get("curso", "")
                 curso_v = datos.get(v, {}).get("curso", "")
+                
                 if curso_u and curso_v and curso_u != curso_v:
-                    mutuas_inter_curso.add((u, curso_u, v, curso_v))
+                    # Registrar conexión de U hacia V
+                    if u not in agrupado_mutuas:
+                        agrupado_mutuas[u] = {"curso": curso_u, "conexiones": []}
+                    agrupado_mutuas[u]["conexiones"].append((v, curso_v))
+                    
+                    # Registrar conexión de V hacia U
+                    if v not in agrupado_mutuas:
+                        agrupado_mutuas[v] = {"curso": curso_v, "conexiones": []}
+                    agrupado_mutuas[v]["conexiones"].append((u, curso_u))
             
-            mutuas_ordenadas = sorted(list(mutuas_inter_curso), key=lambda x: x[0])
-            
-            if mutuas_ordenadas:
-                for u, cu, v, cv in mutuas_ordenadas:
-                    st.warning(f"**{u}** *({cu})* ↔️ **{v}** *({cv})*")
+            if agrupado_mutuas:
+                # Ordenar por el número de conexiones inter-curso de mayor a menor
+                estudiantes_ordenados = sorted(
+                    agrupado_mutuas.items(), 
+                    key=lambda x: len(x[1]["conexiones"]), 
+                    reverse=True
+                )
+                
+                for est, info in estudiantes_ordenados:
+                    # Formatear la lista de conexiones dentro del mismo recuadro
+                    conexiones_html = "<br>".join([
+                        f"🔄 <b>{comp}</b> <i>({c_comp})</i>" 
+                        for comp, c_comp in info["conexiones"]
+                    ])
+                    
+                    st.warning(
+                        f"👤 **{est}** *({info['curso']})*\n\n"
+                        f"{conexiones_html}"
+                    )
             else:
                 st.info("No se encontraron relaciones mutuas entre cursos diferentes.")
 
