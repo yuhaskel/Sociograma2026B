@@ -37,6 +37,13 @@ st.markdown(
 FILE_GRUPOS = "grupos_guardados.json"
 FILE_NOTAS = "notas_docentes.json"
 
+# Diccionario de Mapeo de Cursos
+MAPA_CURSOS = {
+    "curso1": "8°A",
+    "curso2": "8°B",
+    "curso3": "8°C"
+}
+
 # =========================
 # Funciones de Utilidad (Carga y Persistencia)
 # =========================
@@ -172,9 +179,9 @@ def inyectar_botones_imagen_hd_estable(html_str):
 # =========================
 if 'datos_grafo' not in st.session_state:
     st.session_state['datos_grafo'] = {}
-    for c in ["curso1", "curso2", "curso3"]:
-        ruta = os.path.join("respuestas", c)
-        st.session_state['datos_grafo'].update(cargar_desde_carpeta(ruta, c.replace("curso", "Curso ")))
+    for c_folder, c_nombre in MAPA_CURSOS.items():
+        ruta = os.path.join("respuestas", c_folder)
+        st.session_state['datos_grafo'].update(cargar_desde_carpeta(ruta, c_nombre))
 
 st.title("🕸️ Grafo de Sociometría y Análisis Pedagógico")
 datos = st.session_state['datos_grafo']
@@ -186,7 +193,7 @@ with st.sidebar:
     
     def al_cambiar_grupo():
         for k in list(st.session_state.keys()):
-            if k.startswith("curso") or k.startswith("all_"):
+            if k.startswith("8a") or k.startswith("8b") or k.startswith("8c") or k.startswith("all_"):
                 del st.session_state[k]
 
     grupo_seleccionado_nombre = st.selectbox(
@@ -207,12 +214,13 @@ with st.sidebar:
     
     st.header("👥 Selección de Estudiantes")
     seleccionados_totales = []
-    for c_nombre in ["Curso 1", "Curso 2", "Curso 3"]:
+    for c_nombre in ["8°A", "8°B", "8°C"]:
         nombres = sorted([n for n, d in datos.items() if d['curso'] == c_nombre])
-        expandir = (lista_preseleccion and any(n in lista_preseleccion for n in nombres)) or c_nombre == "Curso 1"
+        expandir = (lista_preseleccion and any(n in lista_preseleccion for n in nombres)) or c_nombre == "8°A"
         with st.expander(f"{c_nombre} ({len(nombres)})", expanded=expandir):
             if nombres: 
-                sel = crear_grilla_checkbox(nombres, c_nombre.lower().replace(" ", ""), lista_preseleccion)
+                key_prefix = c_nombre.lower().replace("°", "").replace(" ", "")
+                sel = crear_grilla_checkbox(nombres, key_prefix, lista_preseleccion)
                 seleccionados_totales.extend(sel)
 
     if seleccionados_totales:
@@ -275,8 +283,8 @@ else:
             st.warning("Sin conexiones visibles con los filtros actuales.")
         else:
             net = Network(height="700px", width="100%", bgcolor="white", font_color="black", directed=True)
-            colores = {"Curso 1": "#FFFF00", "Curso 2": "#90EE90", "Curso 3": "#ADD8E6"}
-            colores_pop = {"Curso 1": "#FFD700", "Curso 2": "#32CD32", "Curso 3": "#1E90FF"}
+            colores = {"8°A": "#FFFF00", "8°B": "#90EE90", "8°C": "#ADD8E6"}
+            colores_pop = {"8°A": "#FFD700", "8°B": "#32CD32", "8°C": "#1E90FF"}
             
             for n in G.nodes():
                 c = G.nodes[n].get('group', 'Desconocido')
@@ -326,7 +334,7 @@ else:
             c4.metric("Estudiantes Aislados (≤2 votos)", aislados_conteo)
 
     # -------------------------------------------------------------
-    # PESTAÑA 2: DIAGNÓSTICO DE ROLES SOCIOMÉTRICOS (OPTIMIZADA)
+    # PESTAÑA 2: DIAGNÓSTICO DE ROLES SOCIOMÉTRICOS
     # -------------------------------------------------------------
     with tab_roles:
         st.subheader("📊 Análisis para la Distribución Humana de Alumnos")
@@ -371,7 +379,7 @@ else:
                 for n in G.nodes() 
                 if in_degrees.get(n, 0) <= 2
             ]
-            aislados_filtrados.sort(key=lambda x: x[1])  # Menor a mayor para los aislados
+            aislados_filtrados.sort(key=lambda x: x[1])
             
             if aislados_filtrados:
                 for ais, votos in aislados_filtrados:
