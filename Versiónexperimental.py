@@ -37,7 +37,6 @@ st.markdown(
 FILE_GRUPOS = "grupos_guardados.json"
 FILE_NOTAS = "notas_docentes.json"
 
-# Diccionario de Mapeo de Cursos
 MAPA_CURSOS = {
     "curso1": "8°A",
     "curso2": "8°B",
@@ -236,11 +235,19 @@ with st.sidebar:
 
     st.markdown("---")
     st.subheader("⚙️ Configuración Visual")
-    modo_fisica = st.selectbox("Estilo del Grafo:", ["Equilibrado", "Espaciado (Recomendado)", "Compacto"], index=1)
+    
+    # NUEVA OPCIÓN: Interacción Manual / Arrastre Jerárquico por Preferencias
+    modo_fisica = st.selectbox(
+        "Estilo del Grafo:", 
+        ["Espaciado (Recomendado)", "Arrastre Elástico por Preferencias", "Equilibrado", "Compacto"], 
+        index=0
+    )
+    
     configuraciones_fisica = {
-        "Equilibrado": {"grav": -2000, "spring": 200},
-        "Espaciado (Recomendado)": {"grav": -4000, "spring": 350},
-        "Compacto": {"grav": -1000, "spring": 100}
+        "Espaciado (Recomendado)": {"modo": "barnes", "grav": -4000, "spring": 350},
+        "Arrastre Elástico por Preferencias": {"modo": "forceAtlas"},
+        "Equilibrado": {"modo": "barnes", "grav": -2000, "spring": 200},
+        "Compacto": {"modo": "barnes", "grav": -1000, "spring": 100}
     }
     params = configuraciones_fisica[modo_fisica]
     max_ranking = st.slider("Afinidad Máxima a Considerar:", 1, 10, 10)
@@ -308,16 +315,62 @@ else:
 
             dibujadas = set()
             for u, v, d in G.edges(data=True):
+                # Distancia dinámica basada en el ranking de preferencia (Opción 1 = más cercano)
+                peso_ranking = d.get('weight', 1)
+                distancia_resorte = 100 + (peso_ranking * 60) # Opción 1: 160px | Opción 5: 400px
+                
                 if d['mutua']:
                     par = tuple(sorted((u, v)))
                     if par not in dibujadas:
-                        net.add_edge(u, v, color="red", width=5, arrows={'to': {'enabled': False}})
+                        net.add_edge(
+                            u, v, 
+                            color="red", 
+                            width=5, 
+                            length=distancia_resorte * 0.8, # Mantiene más cerca las conexiones mutuas
+                            arrows={'to': {'enabled': False}}
+                        )
                         dibujadas.add(par)
                 else:
-                    color = "#888888" if d['weight'] == 1 else "#cccccc"
-                    net.add_edge(u, v, color=color, width=2 if d['weight']==1 else 1, dashes=True, arrows={'to': {'enabled': True, 'type': 'vee', 'scaleFactor': 1.5}})
+                    color = "#888888" if peso_ranking == 1 else "#cccccc"
+                    net.add_edge(
+                        u, v, 
+                        color=color, 
+                        width=2 if peso_ranking == 1 else 1, 
+                        length=distancia_resorte,
+                        dashes=True, 
+                        arrows={'to': {'enabled': True, 'type': 'vee', 'scaleFactor': 1.5}}
+                    )
 
-            net.barnes_hut(gravity=params['grav'], central_gravity=0.1, spring_length=params['spring'], damping=0.09)
+            # Selección del Solver Físico según la opción
+            if params["modo"] == "forceAtlas":
+                # Configuración optimizada para arrastrar y deformar la red elásticamente
+                net.set_options("""
+                var options = {
+                  "physics": {
+                    "forceAtlas2Based": {
+                      "gravitationalConstant": -120,
+                      "centralGravity": 0.015,
+                      "springLength": 100,
+                      "springConstant": 0.12,
+                      "damping": 0.4
+                    },
+                    "maxVelocity": 50,
+                    "solver": "forceAtlas2Based",
+                    "timestep": 0.35
+                  },
+                  "interaction": {
+                    "dragNodes": true,
+                    "dragView": true
+                  }
+                }
+                """)
+            else:
+                net.barnes_hut(
+                    gravity=params['grav'], 
+                    central_gravity=0.1, 
+                    spring_length=params['spring'], 
+                    damping=0.09
+                )
 
             with tempfile.NamedTemporaryFile(delete=False, suffix=".html") as tmp:
                 net.save_graph(tmp.name)
