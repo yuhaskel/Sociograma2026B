@@ -3,15 +3,14 @@
     "Nombre": "MARTINA FERNANDEZ",
     "Curso": "8B",
     "Seleccion_Jerarquica": {
-        "CAMILA PITTO": 1,
-        "RAFAEL GODOY": 2,
-        "RENATA DELCORTO": 3,
-        "ROCIO CALLEJA": 4,
-        "PEDRO ROSSE": 5,
-        "GADIR CHACOFF (8°C)": 6,
-        "CATALINA ROMERO (8°C)": 7,
-        "DOMINGA CACERES (8°C)": 8,
-        "DOMINIQUE PEFAUR (8°C)": 9,
-        "ROSARIO CASTAÑEDA (8°A)": 10
+        "CATALINA ROMERO (8°C)": 1,
+        "CAMILA PITTO": 2,
+        "GADIR CHACOFF (8°C)": 3,
+        "AISHA KUZHITHATTIL (8°C)": 4,
+        "DOMINGA CACERES (8°C)": 5,
+        "PEDRO ROSSE": 6,
+        "DOMINIQUE PEFAUR (8°C)": 7,
+        "RENATA DELCORTO": 8,
+        "RAFAEL GODOY": 9
     }
 }
