@@ -164,7 +164,6 @@ def inyectar_botones_imagen_hd_estable(html_str):
             network.on("dragEnd", function (params) {
                 if (params.nodes.length > 0) {
                     var nodeId = params.nodes[0];
-                    // Se fija la posición x e y del nodo para que no regrese a su sitio original
                     network.body.nodes[nodeId].options.fixed.x = true;
                     network.body.nodes[nodeId].options.fixed.y = true;
                 }
@@ -250,6 +249,9 @@ with st.sidebar:
     st.markdown("---")
     st.subheader("⚙️ Configuración Visual")
     
+    # BOTÓN / TOGGLE PARA ACTIVAR O DESACTIVAR DESTACADO DE AISLADOS
+    resaltar_aislados = st.toggle("Destacar en rojo estudiantes poco elegidos (≤2 votos)", value=True)
+
     modo_fisica = st.selectbox(
         "Estilo del Grafo:", 
         ["Arrastre Libre y Fijo (Permanente)", "Espaciado (Recomendado)", "Equilibrado", "Compacto"], 
@@ -311,12 +313,20 @@ else:
                 pop = in_degrees.get(n, 0)
                 size = 25 + (pop * 5)
                 
-                if pop <= 2:
+                # CONDICIONAL: Aplica rojo únicamente si el botón "resaltar_aislados" está activo
+                if resaltar_aislados and pop <= 2:
                     color = "#E74C3C"  # Rojo para aislados
                 else:
                     color = colores_pop.get(c, "#ccc") if pop >= 3 else colores.get(c, "#eee")
                     
-                label = f"{n} 👑" if pop >= 4 else (f"{n} ⚠️" if pop <= 2 else n)
+                # Etiqueta visual del nodo
+                if pop >= 4:
+                    label = f"{n} 👑"
+                elif resaltar_aislados and pop <= 2:
+                    label = f"{n} ⚠️"
+                else:
+                    label = n
+
                 net.add_node(
                     n, 
                     label=label, 
@@ -354,7 +364,6 @@ else:
                     )
 
             if params["modo"] == "forceAtlas":
-                # Configuración de física que se estabiliza y permite congelar posiciones al arrastrar
                 net.set_options("""
                 var options = {
                   "physics": {
