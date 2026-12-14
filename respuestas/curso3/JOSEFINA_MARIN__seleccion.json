@@ -4,12 +4,14 @@
     "Curso": "8C",
     "Seleccion_Jerarquica": {
         "JUAN JULIO": 1,
-        "FERNANDO CHAMORRO": 2,
-        "IGNACIO FERRADA": 3,
-        "FERRAN XARLES": 4,
-        "MARTIN HERRERA": 5,
+        "MARTIN HERRERA": 2,
+        "FERRAN XARLES": 3,
+        "FERNANDO CHAMORRO": 4,
+        "IGNACIO FERRADA": 5,
         "GAEL ALCALDE (8°A)": 6,
         "NICOLAS MENDEZ (8°B)": 7,
-        "FRANCO ALVAREZ (8°A)": 8
+        "FRANCO ALVAREZ (8°A)": 8,
+        "MARTÍN REINOSO (8°A)": 9,
+        "AMPARO RAMIREZ (8°A)": 10
     }
 }
