@@ -3,15 +3,15 @@
     "Nombre": "ANA ARAUJO",
     "Curso": "8A",
     "Seleccion_Jerarquica": {
-        "MARIA TRINIDAD LOIS": 1,
-        "MATILDE ASENJO": 2,
-        "ROSARIO CASTAÑEDA": 3,
-        "MARIA ISIDORA SLATER": 4,
+        "MATILDE ASENJO": 1,
+        "ROSARIO CASTAÑEDA": 2,
+        "MARIA ISIDORA SLATER": 3,
+        "GABRIELA LEIVA (8°C)": 4,
         "JOSEFA VIVEROS": 5,
-        "MIA RENCK (8°C)": 6,
-        "SOFIA MAUREIRA (8°C)": 7,
-        "GABRIELA LEIVA (8°C)": 8,
-        "AGUSTINA CARTER (8°C)": 9,
-        "PALOMA ASTORGA (8°C)": 10
+        "CLEMENTE SILVA": 6,
+        "JOSEFA CONTRERAS (8°B)": 7,
+        "MIA RENCK (8°C)": 8,
+        "POLO MUÑOZ (8°C)": 9,
+        "IGNACIO FERRADA (8°C)": 10
     }
 }

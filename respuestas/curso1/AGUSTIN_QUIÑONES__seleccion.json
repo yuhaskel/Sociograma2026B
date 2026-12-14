@@ -3,15 +3,15 @@
     "Nombre": "AGUSTIN QUIÑONES",
     "Curso": "8A",
     "Seleccion_Jerarquica": {
-        "PALOMA ASTORGA (8°C)": 1,
-        "VICENTE VARAS (8°B)": 2,
-        "GAEL ALCALDE": 3,
-        "PEDRO ESCOBAR (8°C)": 4,
-        "SEBASTIAN NUÑEZ": 5,
-        "PEDRO ROSSE (8°B)": 6,
-        "SIMON POBLETE": 7,
-        "AMPARO RAMIREZ": 8,
-        "JAVIERA LAGUNAS": 9,
-        "AGUSTINA CARTER (8°C)": 10
+        "VICENTE VARAS (8°B)": 1,
+        "PEDRO ESCOBAR (8°C)": 2,
+        "SIMON POBLETE": 3,
+        "SEBASTIAN NUÑEZ": 4,
+        "PEDRO ROSSE (8°B)": 5,
+        "AMPARO RAMIREZ": 6,
+        "SEBASTIAN LARA (8°B)": 7,
+        "GAEL ALCALDE": 8,
+        "FERRAN XARLES (8°C)": 9,
+        "ANDRES AYALA": 10
     }
 }
