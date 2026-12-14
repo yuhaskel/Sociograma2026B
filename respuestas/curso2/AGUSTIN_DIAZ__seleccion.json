@@ -3,13 +3,15 @@
     "Nombre": "AGUSTIN DIAZ",
     "Curso": "8B",
     "Seleccion_Jerarquica": {
-        "FRANCO ALVAREZ (8°A)": 1,
-        "JOAQUIN CORDANO": 2,
-        "RAFAEL GODOY": 3,
-        "ANDRES AYALA (8°A)": 4,
-        "VICENTE RAMIREZ": 5,
-        "SEBASTIAN LARA": 6,
-        "VICENTE VARAS": 7,
-        "MARTÍN REINOSO (8°A)": 8
+        "ANDRES AYALA (8°A)": 1,
+        "SEBASTIAN LARA": 2,
+        "FRANCO ALVAREZ (8°A)": 3,
+        "RAFAEL GODOY": 4,
+        "JOAQUIN CORDANO": 5,
+        "VICENTE RAMIREZ": 6,
+        "MARTIN HERRERA (8°C)": 7,
+        "VICENTE VARAS": 8,
+        "AMPARO RAMIREZ (8°A)": 9,
+        "JAVIERA LAGUNAS (8°A)": 10
     }
 }

@@ -3,15 +3,15 @@
     "Nombre": "NICOLAS MENDEZ",
     "Curso": "8B",
     "Seleccion_Jerarquica": {
-        "MARTIN HERRERA (8°C)": 1,
-        "FRANCO ALVAREZ (8°A)": 2,
-        "MARTÍN REINOSO (8°A)": 3,
-        "RAFAEL GODOY": 4,
-        "JOAQUIN CORDANO": 5,
-        "DIEGO FERRER": 6,
-        "SEBASTIAN LARA": 7,
-        "FERNANDO CHAMORRO (8°C)": 8,
-        "VICENTE VARAS": 9,
-        "SANTIAGO MOLINA (8°A)": 10
+        "FRANCO ALVAREZ (8°A)": 1,
+        "RAFAEL GODOY": 2,
+        "FERNANDO CHAMORRO (8°C)": 3,
+        "SEBASTIAN LARA": 4,
+        "VICENTE RAMIREZ": 5,
+        "MARTIN HERRERA (8°C)": 6,
+        "JUAN JULIO (8°C)": 7,
+        "DIEGO FERRER": 8,
+        "SANTIAGO MOLINA (8°A)": 9,
+        "PEDRO ROSSE": 10
     }
 }

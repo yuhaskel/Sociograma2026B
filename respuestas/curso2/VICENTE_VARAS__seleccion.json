@@ -3,15 +3,15 @@
     "Nombre": "VICENTE VARAS",
     "Curso": "8B",
     "Seleccion_Jerarquica": {
-        "RAFAEL GODOY": 1,
-        "GAEL ALCALDE (8°A)": 2,
-        "AGUSTIN QUIÑONES (8°A)": 3,
-        "PEDRO ESCOBAR (8°C)": 4,
-        "AGUSTIN DIAZ": 5,
-        "JOAQUIN CORDANO": 6,
-        "PEDRO ROSSE": 7,
-        "SEBASTIAN LARA": 8,
+        "PEDRO ESCOBAR (8°C)": 1,
+        "RAFAEL GODOY": 2,
+        "PEDRO ROSSE": 3,
+        "SEBASTIAN LARA": 4,
+        "AGUSTIN QUIÑONES (8°A)": 5,
+        "SEBASTIAN NUÑEZ (8°A)": 6,
+        "GAEL ALCALDE (8°A)": 7,
+        "AGUSTIN DIAZ": 8,
         "SIMON POBLETE (8°A)": 9,
-        "SEBASTIAN NUÑEZ (8°A)": 10
+        "JOAQUIN CORDANO": 10
     }
 }

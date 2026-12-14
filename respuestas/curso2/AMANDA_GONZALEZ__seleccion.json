@@ -4,12 +4,14 @@
     "Curso": "8B",
     "Seleccion_Jerarquica": {
         "LAURA OSORIO": 1,
-        "JAVIERA LAGUNAS (8°A)": 2,
-        "VALENTINA STAGNO": 3,
+        "VALENTINA STAGNO": 2,
+        "JAVIERA LAGUNAS (8°A)": 3,
         "EMA JIMENEZ": 4,
-        "TRINIDAD ROJAS (8°A)": 5,
-        "JOSEFA CONTRERAS": 6,
-        "VICTORIA RIVERA": 7,
-        "JOSEFA VIVEROS (8°A)": 8
+        "FELIPE REVECO": 5,
+        "TRINIDAD ROJAS (8°A)": 6,
+        "JOSEFA CONTRERAS": 7,
+        "JOSEFA VIVEROS (8°A)": 8,
+        "MARIA ISIDORA SLATER (8°A)": 9,
+        "ISABELLA AGUAD (8°A)": 10
     }
 }
